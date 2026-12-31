@@ -1,0 +1,459 @@
+/* Professional Purple Theme for Eye Disease Predictor */
+
+/* Root variables for consistent theming */
+:root {
+    --primary-purple: #6B46C1;
+    --secondary-purple: #805AD5;
+    --light-purple: #E9D8FD;
+    --dark-purple: #553C9A;
+    --accent-purple: #D6BCFA;
+    --success-green: #48BB78;
+    --warning-yellow: #ECC94B;
+    --danger-red: #F56565;
+    --info-blue: #4299E1;
+    --gray-100: #F7FAFC;
+    --gray-200: #EDF2F7;
+    --gray-300: #E2E8F0;
+    --gray-400: #CBD5E0;
+    --gray-500: #A0AEC0;
+    --gray-600: #718096;
+    --gray-700: #4A5568;
+    --gray-800: #2D3748;
+    --gray-900: #1A202C;
+    --shadow: 0 4px 6px -1px rgba(107, 70, 193, 0.1), 0 2px 4px -1px rgba(107, 70, 193, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(107, 70, 193, 0.1), 0 4px 6px -2px rgba(107, 70, 193, 0.05);
+}
+
+/* Body and general styles */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--gray-100) 0%, var(--light-purple) 100%);
+    min-height: 100vh;
+    color: var(--gray-800);
+    line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%) !important;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: white !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand i {
+    color: #FBD38D;
+    margin-right: 0.5rem;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.75rem 1rem;
+}
+
+.navbar-nav .nav-link:hover {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transform: translateY(-1px);
+}
+
+.dropdown-menu {
+    background: white;
+    border: none;
+    box-shadow: var(--shadow-lg);
+    border-radius: 12px;
+    margin-top: 0.5rem;
+}
+
+.dropdown-item {
+    color: var(--gray-700);
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--light-purple);
+    color: var(--primary-purple);
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    background: white;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+    color: white;
+    border: none;
+    padding: 2rem;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 2.5rem;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(107, 70, 193, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--secondary-purple) 0%, var(--dark-purple) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(107, 70, 193, 0.4);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-green) 0%, #38A169 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #38A169 0%, #2F855A 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--gray-200);
+    color: var(--gray-700);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-300);
+    color: var(--gray-800);
+    transform: translateY(-1px);
+}
+
+/* Form styling */
+.form-control, .form-select {
+    border-radius: 12px;
+    border: 2px solid var(--gray-300);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+    background: white;
+}
+
+.form-floating > .form-control {
+    border-radius: 12px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.form-floating > label {
+    color: var(--gray-600);
+    font-weight: 500;
+}
+
+/* File input styling */
+.form-control[type="file"] {
+    border: 2px dashed var(--primary-purple);
+    background: var(--light-purple);
+    cursor: pointer;
+}
+
+.form-control[type="file"]:hover {
+    border-color: var(--secondary-purple);
+    background: var(--accent-purple);
+}
+
+/* Progress bars */
+.progress {
+    height: 12px;
+    border-radius: 6px;
+    background-color: var(--gray-200);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    border-radius: 6px;
+    transition: width 0.8s ease;
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+}
+
+/* Alert styling */
+.alert {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 1rem 1.5rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #C6F6D5 0%, #9AE6B4 100%);
+    color: #22543D;
+    border-left: 4px solid var(--success-green);
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #FED7D7 0%, #FEB2B2 100%);
+    color: #742A2A;
+    border-left: 4px solid var(--danger-red);
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #FEFCBF 0%, #FAF089 100%);
+    color: #744210;
+    border-left: 4px solid var(--warning-yellow);
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #BEE3F8 0%, #90CDF4 100%);
+    color: #2A4365;
+    border-left: 4px solid var(--info-blue);
+}
+
+/* Image preview */
+#imagePreview {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+#imagePreview img {
+    border: none;
+    transition: transform 0.3s ease;
+    width: 100%;
+    height: auto;
+}
+
+#imagePreview img:hover {
+    transform: scale(1.02);
+}
+
+/* Disease result cards */
+.disease-card {
+    background: linear-gradient(135deg, white 0%, var(--gray-50) 100%);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.disease-card:hover {
+    border-color: var(--primary-purple);
+    box-shadow: var(--shadow-lg);
+}
+
+.disease-card.normal {
+    border-left: 4px solid var(--success-green);
+}
+
+.disease-card.cataract {
+    border-left: 4px solid var(--warning-yellow);
+}
+
+.disease-card.glaucoma {
+    border-left: 4px solid var(--danger-red);
+}
+
+.disease-card.retina {
+    border-left: 4px solid var(--info-blue);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-900) 100%);
+    color: var(--gray-300);
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Loading animation */
+.fa-spinner {
+    animation: spin 1s linear infinite;
+    color: var(--primary-purple);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-purple);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-purple);
+}
+
+/* Animation for cards */
+.card {
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Table styling for admin dashboard */
+.table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.table thead th {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 1rem;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background: var(--light-purple);
+}
+
+.table td {
+    padding: 1rem;
+    border: none;
+    vertical-align: middle;
+}
+
+/* Badge styling */
+.badge {
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+
+    .card-body {
+        padding: 2rem 1.5rem;
+    }
+
+    .btn {
+        padding: 0.625rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .fa-4x {
+        font-size: 2.5em !important;
+    }
+
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+
+    .btn, .alert, nav, footer {
+        display: none !important;
+    }
+
+    .progress {
+        border: 1px solid #000;
+    }
+
+    .text-primary, .text-success, .text-warning, .text-danger, .text-info {
+        color: #000 !important;
+    }
+}
+
+/* Utility classes */
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.shadow-purple {
+    box-shadow: var(--shadow-lg);
+}
+
+.bg-gradient-purple {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+}

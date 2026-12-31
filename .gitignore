@@ -1,0 +1,65 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Packaging & build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+tf_env/
+tf_gpu/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local database & runtime directories
+instance/
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw datasets & archives
+dataset/
+datasets/
+Eye Disease.v5i.multiclass/
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Trained model weights & checkpoints
+*.pth
+*.pt
+*.h5
+*.hdf5
+*.keras
+*.weights.h5
+*.onnx
+*.pb
+*.tflite
+*.ckpt
+
+# Jupyter & OS metadata
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

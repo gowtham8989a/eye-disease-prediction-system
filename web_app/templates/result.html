@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - Eye Disease Predictor{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Navigation -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary shadow-sm">
+                    <i class="fas fa-arrow-left me-2"></i>Upload Another Image
+                </a>
+                <div class="text-muted small">
+                    <i class="fas fa-file-image me-1"></i>{{ result.filename }}
+                </div>
+            </div>
+
+            <!-- Demo Mode Alert -->
+            {% if result.demo_mode %}
+            <div class="alert alert-info border-0 shadow-sm mb-4" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-info-circle text-info fa-lg me-3 mt-1"></i>
+                    <div>
+                        <h6 class="alert-heading mb-1">Demo Mode Active</h6>
+                        <p class="mb-0">This is a demonstration prediction since the Roboflow model is not accessible.
+                        To get real AI predictions, please ensure your Roboflow model is properly configured.</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Result Header -->
+            <div class="text-center mb-5">
+                <h2 class="text-gradient mb-2">
+                    <i class="fas fa-chart-line me-2"></i>Analysis Complete
+                </h2>
+                <p class="text-muted">AI-powered eye disease detection results</p>
+            </div>
+
+            <!-- Main Result Card -->
+            <div class="card shadow-lg mb-5 disease-card
+                {% if result.predicted_class == '1_normal' %}normal
+                {% elif result.predicted_class == '2_cataract' %}cataract
+                {% elif result.predicted_class == '2_glaucoma' %}glaucoma
+                {% elif result.predicted_class == '3_retina_disease' %}retina
+                {% endif %}">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            <div class="result-icon-container mb-3">
+                                {% if result.predicted_class == '1_normal' %}
+                                    <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                                        <i class="fas fa-check-circle text-white fa-3x"></i>
+                                    </div>
+                                {% elif result.predicted_class == '2_cataract' %}
+                                    <div class="bg-warning rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                                        <i class="fas fa-eye-slash text-white fa-3x"></i>
+                                    </div>
+                                {% elif result.predicted_class == '2_glaucoma' %}
+                                    <div class="bg-danger rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                                        <i class="fas fa-exclamation-triangle text-white fa-3x"></i>
+                                    </div>
+                                {% elif result.predicted_class == '3_retina_disease' %}
+                                    <div class="bg-info rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                                        <i class="fas fa-eye text-white fa-3x"></i>
+                                    </div>
+                                {% else %}
+                                    <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                                        <i class="fas fa-question-circle text-white fa-3x"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="confidence-display">
+                                <div class="h4 mb-1 text-gradient">{{ result.confidence }}%</div>
+                                <small class="text-muted">Confidence Level</small>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h3 class="mb-3">
+                                {% if result.predicted_class == '1_normal' %}
+                                    <span class="text-success">{{ result.disease_name }}</span>
+                                {% elif result.predicted_class == '2_cataract' %}
+                                    <span class="text-warning">{{ result.disease_name }}</span>
+                                {% elif result.predicted_class == '2_glaucoma' %}
+                                    <span class="text-danger">{{ result.disease_name }}</span>
+                                {% elif result.predicted_class == '3_retina_disease' %}
+                                    <span class="text-info">{{ result.disease_name }}</span>
+                                {% else %}
+                                    <span class="text-secondary">{{ result.disease_name }}</span>
+                                {% endif %}
+                            </h3>
+
+                            <!-- Confidence Progress Bar -->
+                            <div class="mb-4">
+                                <div class="progress" style="height: 12px;">
+                                    <div class="progress-bar
+                                        {% if result.confidence >= 80 %}bg-success
+                                        {% elif result.confidence >= 60 %}bg-warning
+                                        {% else %}bg-danger
+                                        {% endif %}"
+                                        role="progressbar"
+                                        style="width: {{ result.confidence }}%"
+                                        aria-valuenow="{{ result.confidence }}"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100">
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-1">
+                                    <small class="text-muted">0%</small>
+                                    <small class="text-muted">100%</small>
+                                </div>
+                            </div>
+
+                            <p class="lead mb-0">{{ result.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Card -->
+            {% if result.recommendations %}
+            <div class="card shadow-sm mb-5">
+                <div class="card-header bg-gradient-purple text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Recommended Actions
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        {% for recommendation in result.recommendations %}
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-gradient-purple rounded-circle d-flex align-items-center justify-content-center me-3 mt-1" style="width: 32px; height: 32px; min-width: 32px;">
+                                    <i class="fas fa-chevron-right text-white fa-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0">{{ recommendation }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="row mb-5">
+                <div class="col-md-6 mb-3">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg w-100 shadow-sm">
+                        <i class="fas fa-upload me-2"></i>Analyze Another Image
+                    </a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <button onclick="window.print()" class="btn btn-outline-secondary btn-lg w-100 shadow-sm">
+                        <i class="fas fa-print me-2"></i>Print Results
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confidence Interpretation Guide -->
+            <div class="card shadow-sm mb-5">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0 text-gradient">
+                        <i class="fas fa-info-circle me-2"></i>Understanding Confidence Levels
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <div class="confidence-guide-item">
+                                <div class="bg-success text-white rounded-pill py-3 mb-2">
+                                    <div class="h5 mb-0">80-100%</div>
+                                </div>
+                                <h6 class="text-success mb-1">High Confidence</h6>
+                                <small class="text-muted">Strong indication of the detected condition</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="confidence-guide-item">
+                                <div class="bg-warning text-white rounded-pill py-3 mb-2">
+                                    <div class="h5 mb-0">60-79%</div>
+                                </div>
+                                <h6 class="text-warning mb-1">Moderate Confidence</h6>
+                                <small class="text-muted">Further evaluation recommended</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="confidence-guide-item">
+                                <div class="bg-danger text-white rounded-pill py-3 mb-2">
+                                    <div class="h5 mb-0">< 60%</div>
+                                </div>
+                                <h6 class="text-danger mb-1">Low Confidence</h6>
+                                <small class="text-muted">Professional consultation strongly advised</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert alert-light border mt-4" role="alert">
+                        <i class="fas fa-exclamation-circle text-primary me-2"></i>
+                        <strong>Important:</strong> Lower confidence scores suggest the need for additional medical evaluation.
+                        Always consult with a healthcare professional regardless of the confidence level.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Disclaimer -->
+            <div class="alert alert-danger border-0 shadow-sm" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-exclamation-triangle text-danger fa-2x me-3 mt-1"></i>
+                    <div>
+                        <h6 class="alert-heading mb-2">Critical Medical Disclaimer</h6>
+                        <p class="mb-0">
+                            This AI prediction is <strong>not a medical diagnosis</strong> and should not be used as a substitute for professional medical advice, diagnosis, or treatment. The results are for educational and preliminary screening purposes only. Always seek the advice of your physician or other qualified healthcare provider with any questions you may have regarding a medical condition. Early detection and professional medical consultation are essential for proper eye care.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<style>
+.confidence-guide-item .rounded-pill {
+    transition: transform 0.2s ease;
+}
+
+.confidence-guide-item:hover .rounded-pill {
+    transform: scale(1.05);
+}
+
+.result-icon-container {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@media print {
+    .btn, .alert, .card-header, nav, footer, .navbar {
+        display: none !important;
+    }
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+    body {
+        background: white !important;
+    }
+}
+</style>
+{% endblock %}

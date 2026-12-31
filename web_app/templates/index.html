@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Image - Eye Disease Predictor{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Hero Section -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 text-gradient mb-3">
+                    <i class="fas fa-eye me-3"></i>Eye Disease Predictor
+                </h1>
+                <p class="lead text-muted mb-4">Advanced AI-powered eye disease detection for early screening and awareness</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="alert alert-info border-0 shadow-sm">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Upload a clear eye image for instant analysis using our trained machine learning model
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="card shadow-lg mb-5">
+                <div class="card-header text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-upload me-2"></i>Upload Your Eye Image
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST" action="{{ url_for('predict') }}" enctype="multipart/form-data" id="uploadForm">
+                        <div class="mb-4">
+                            <label for="file" class="form-label h5 mb-3">
+                                <i class="fas fa-image me-2"></i>Select Eye Image for Analysis
+                            </label>
+                            <input type="file" class="form-control form-control-lg" id="file" name="file"
+                                   accept=".png,.jpg,.jpeg,.gif" required>
+                            <div class="form-text mt-2">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Supported formats: PNG, JPG, JPEG, GIF • Maximum size: 16MB
+                            </div>
+                        </div>
+
+                        <!-- Image Preview -->
+                        <div class="mb-4">
+                            <div id="imagePreview" class="text-center" style="display: none;">
+                                <div class="card shadow-sm d-inline-block">
+                                    <div class="card-body p-3">
+                                        <img id="previewImg" class="img-fluid rounded"
+                                             style="max-height: 300px; max-width: 100%;" alt="Image Preview">
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-eye me-1"></i>Image Preview - Ready for Analysis
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                <i class="fas fa-search me-2"></i>Analyze Image
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="row mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="bg-gradient-purple rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-shield-alt text-white fa-2x"></i>
+                            </div>
+                            <h5 class="card-title text-gradient">Secure & Private</h5>
+                            <p class="card-text text-muted">Your images are processed securely and automatically deleted after analysis to protect your privacy.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="bg-gradient-purple rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-brain text-white fa-2x"></i>
+                            </div>
+                            <h5 class="card-title text-gradient">AI-Powered</h5>
+                            <p class="card-text text-muted">Advanced machine learning models trained on extensive medical datasets for accurate detection.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="bg-gradient-purple rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-clock text-white fa-2x"></i>
+                            </div>
+                            <h5 class="card-title text-gradient">Instant Results</h5>
+                            <p class="card-text text-muted">Get comprehensive analysis results within seconds, including confidence scores and recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detectable Conditions -->
+            <div class="card shadow-sm mb-5">
+                <div class="card-header bg-gradient-purple text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list me-2"></i>Detectable Eye Conditions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="badge bg-success me-3">✓</div>
+                                <div>
+                                    <strong>Normal (Healthy Eye)</strong>
+                                    <br><small class="text-muted">No detectable abnormalities</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="badge bg-warning me-3">✓</div>
+                                <div>
+                                    <strong>Cataract</strong>
+                                    <br><small class="text-muted">Clouding of the eye's lens</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="badge bg-danger me-3">✓</div>
+                                <div>
+                                    <strong>Glaucoma</strong>
+                                    <br><small class="text-muted">Damage to optic nerve</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="badge bg-info me-3">✓</div>
+                                <div>
+                                    <strong>Retina Disease</strong>
+                                    <br><small class="text-muted">Various retinal conditions</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Disclaimer -->
+            <div class="alert alert-warning border-0 shadow-sm" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-exclamation-triangle text-warning fa-2x me-3 mt-1"></i>
+                    <div>
+                        <h6 class="alert-heading mb-2">Medical Disclaimer</h6>
+                        <p class="mb-0">
+                            This AI tool is designed for educational and preliminary screening purposes only.
+                            It should not replace professional medical diagnosis or treatment.
+                            Please consult with a qualified ophthalmologist or eye care professional for proper medical advice and comprehensive examination.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('file').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    const preview = document.getElementById('imagePreview');
+    const img = document.getElementById('previewImg');
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            img.src = e.target.result;
+            preview.style.display = 'block';
+
+            // Add fade-in animation
+            preview.style.opacity = '0';
+            setTimeout(() => {
+                preview.style.transition = 'opacity 0.3s ease';
+                preview.style.opacity = '1';
+            }, 50);
+        };
+        reader.readAsDataURL(file);
+    } else {
+        preview.style.display = 'none';
+    }
+});
+
+document.getElementById('uploadForm').addEventListener('submit', function() {
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing Image...';
+    submitBtn.disabled = true;
+
+    // Add loading state to form - don't disable file input
+    const form = this;
+    const inputs = form.querySelectorAll('input:not([type="file"]), button');
+    inputs.forEach(input => input.disabled = true);
+});
+</script>
+{% endblock %}

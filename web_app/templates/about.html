@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+
+{% block title %}About - Eye Disease Predictor{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Hero Section -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 text-gradient mb-3">
+                    <i class="fas fa-info-circle me-3"></i>About Our System
+                </h1>
+                <p class="lead text-muted">Learn more about our AI-powered eye disease detection technology</p>
+            </div>
+
+            <!-- Overview Card -->
+            <div class="card shadow-lg mb-5">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3 class="text-gradient mb-3">
+                                <i class="fas fa-eye me-2"></i>What is Eye Disease Predictor?
+                            </h3>
+                            <p class="lead mb-0">
+                                Eye Disease Predictor is an advanced AI-powered web application designed to assist in the early detection of potential eye diseases from retinal images. Using state-of-the-art machine learning models trained on extensive medical datasets, our system provides preliminary screening for common eye conditions.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="bg-gradient-purple rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 120px; height: 120px;">
+                                <i class="fas fa-eye text-white fa-3x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="card shadow-lg mb-5">
+                <div class="card-header bg-gradient-purple text-white text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-cogs me-2"></i>How Our AI System Works
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 60px; height: 60px;">
+                                    <span class="text-white fw-bold fs-4">1</span>
+                                </div>
+                                <div>
+                                    <h5 class="text-gradient mb-2">
+                                        <i class="fas fa-upload me-2"></i>Upload Image
+                                    </h5>
+                                    <p class="text-muted mb-0">Upload a clear retinal image in JPG, PNG, or GIF format (max 16MB)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 60px; height: 60px;">
+                                    <span class="text-white fw-bold fs-4">2</span>
+                                </div>
+                                <div>
+                                    <h5 class="text-gradient mb-2">
+                                        <i class="fas fa-brain me-2"></i>AI Analysis
+                                    </h5>
+                                    <p class="text-muted mb-0">Advanced computer vision algorithms analyze the image using trained neural networks</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 60px; height: 60px;">
+                                    <span class="text-white fw-bold fs-4">3</span>
+                                </div>
+                                <div>
+                                    <h5 class="text-gradient mb-2">
+                                        <i class="fas fa-chart-bar me-2"></i>Instant Results
+                                    </h5>
+                                    <p class="text-muted mb-0">Receive detailed predictions with confidence scores and medical recommendations</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 60px; height: 60px;">
+                                    <span class="text-white fw-bold fs-4">4</span>
+                                </div>
+                                <div>
+                                    <h5 class="text-gradient mb-2">
+                                        <i class="fas fa-user-md me-2"></i>Professional Consultation
+                                    </h5>
+                                    <p class="text-muted mb-0">Use results as a screening tool and consult with qualified eye care professionals</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detectable Conditions -->
+            <div class="card shadow-lg mb-5">
+                <div class="card-header bg-gradient-purple text-white text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-list-alt me-2"></i>Detectable Eye Conditions
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-success shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-check-circle text-white fa-2x"></i>
+                                    </div>
+                                    <h5 class="text-success mb-2">Normal (Healthy)</h5>
+                                    <p class="text-muted mb-0">No detectable abnormalities found in the retinal image</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-warning shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-eye-slash text-white fa-2x"></i>
+                                    </div>
+                                    <h5 class="text-warning mb-2">Cataract</h5>
+                                    <p class="text-muted mb-0">Clouding of the eye's natural lens affecting vision clarity</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-danger shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-exclamation-triangle text-white fa-2x"></i>
+                                    </div>
+                                    <h5 class="text-danger mb-2">Glaucoma</h5>
+                                    <p class="text-muted mb-0">Progressive damage to the optic nerve, often due to high pressure</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-info shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-eye text-white fa-2x"></i>
+                                    </div>
+                                    <h5 class="text-info mb-2">Retina Disease</h5>
+                                    <p class="text-muted mb-0">Various conditions affecting the light-sensitive retina tissue</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="card shadow-lg mb-5">
+                <div class="card-header bg-gradient-purple text-white text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-microchip me-2"></i>Technology & Architecture
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <p class="lead text-center mb-4">Built with cutting-edge technologies for reliable and secure operation</p>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary rounded-pill d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <i class="fas fa-robot text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Roboflow API</h6>
+                                    <small class="text-muted">Advanced computer vision platform for medical image analysis</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success rounded-pill d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <i class="fas fa-brain text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Machine Learning</h6>
+                                    <small class="text-muted">Deep neural networks trained on extensive medical datasets</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-warning rounded-pill d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <i class="fas fa-code text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Flask Framework</h6>
+                                    <small class="text-muted">Secure and scalable Python web application framework</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-info rounded-pill d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <i class="fab fa-python text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Python 3.8.3</h6>
+                                    <small class="text-muted">Optimized for inference SDK compatibility and performance</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Limitations -->
+            <div class="card shadow-lg mb-5 border-warning">
+                <div class="card-header bg-warning text-white text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Important Limitations & Considerations
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start mb-4">
+                                <i class="fas fa-times-circle text-warning fa-lg me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="text-warning mb-1">Educational Purpose Only</h6>
+                                    <p class="text-muted small mb-0">Designed for learning and preliminary screening, not definitive diagnosis</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start mb-4">
+                                <i class="fas fa-times-circle text-warning fa-lg me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="text-warning mb-1">Not a Medical Device</h6>
+                                    <p class="text-muted small mb-0">Cannot replace professional medical equipment or clinical examination</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start mb-4">
+                                <i class="fas fa-times-circle text-warning fa-lg me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="text-warning mb-1">Quality Dependent</h6>
+                                    <p class="text-muted small mb-0">Accuracy depends on image quality, lighting, and camera specifications</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start mb-4">
+                                <i class="fas fa-times-circle text-warning fa-lg me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="text-warning mb-1">Limited Scope</h6>
+                                    <p class="text-muted small mb-0">May not detect all eye conditions or rare medical cases</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert alert-light border-warning mt-4">
+                        <i class="fas fa-info-circle text-warning me-2"></i>
+                        <strong>Always consult healthcare professionals</strong> for proper diagnosis and treatment. This tool should only be used as a supplementary screening aid.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy & Security -->
+            <div class="card shadow-lg mb-5">
+                <div class="card-header bg-gradient-purple text-white text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-shield-alt me-2"></i>Privacy & Data Security
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-lock text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="text-success mb-1">Secure Processing</h6>
+                                    <small class="text-muted">Images are processed securely and deleted immediately after analysis</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-user-secret text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="text-success mb-1">No Data Storage</h6>
+                                    <small class="text-muted">No personal information or images are stored on our servers</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-shield-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="text-success mb-1">Encrypted Communication</h6>
+                                    <small class="text-muted">All data transmission is encrypted using industry-standard protocols</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-handshake text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="text-success mb-1">No Third-Party Sharing</h6>
+                                    <small class="text-muted">Your data is never shared with third parties or external services</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Critical Medical Disclaimer -->
+            <div class="alert alert-danger border-0 shadow-lg" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-exclamation-triangle text-danger fa-3x me-4 mt-1"></i>
+                    <div>
+                        <h4 class="alert-heading mb-3">Critical Medical Disclaimer</h4>
+                        <p class="mb-3">
+                            <strong>This application is intended for educational and preliminary screening purposes only and is not intended as a substitute for professional medical advice, diagnosis, or treatment.</strong> The AI predictions provided by this system should never be used as the sole basis for medical decisions.
+                        </p>
+                        <p class="mb-3">
+                            Always seek the advice of your physician or other qualified healthcare provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read or seen in this application.
+                        </p>
+                        <p class="mb-0">
+                            <strong>Early detection and professional medical consultation are essential for proper eye care and treatment.</strong> This tool is designed to increase awareness and encourage timely professional medical evaluation, not to replace it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
