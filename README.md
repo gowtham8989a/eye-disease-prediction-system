@@ -2,8 +2,6 @@
 
 An AI-powered **Eye / Iris Disease Prediction System** for automated classification of retinal and eye images—targeting **cataract**, **glaucoma**, **diabetic retinopathy**, and **normal** eyes—built with **EfficientNet-B3** in **PyTorch** and **TensorFlow/Keras**, alongside a full **Flask** web application for image upload, user authentication, and prediction history tracking.
 
-> **Research Presentation:** This project is associated with a research paper presentation on AI-powered disease detection at **ICAITSC 2026**.
-
 ---
 
 ## Tech Stack
